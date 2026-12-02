@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -5,107 +6,101 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CultureHub 100</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
-header{background:#17243a;padding:22px;text-align:center}
-header h1{color:#42dfb2;margin:0}
-.container{padding:18px;max-width:700px;margin:auto}
-.card{background:#1d2b42;padding:18px;border-radius:14px;margin:14px 0}
-.stat{display:flex;justify-content:space-between;font-size:19px}
-button{background:#13b991;color:#071b19;border:0;padding:13px;border-radius:9px;font-weight:bold;width:100%;margin-top:10px}
-input,select,textarea{width:100%;padding:13px;margin:9px 0;border-radius:8px;border:0;background:#e9f0f8}
-textarea{min-height:100px}
-h2{color:#42dfb2}
-.small{color:#b8c6d9}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+}
+header {
+  background: #172b45;
+  padding: 25px;
+  text-align: center;
+}
+h1 { color: #36d6b0; }
+.container { padding: 18px; }
+.card {
+  background: #20334d;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 15px;
+}
+button {
+  background: #36d6b0;
+  color: #102030;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+}
 </style>
 </head>
 <body>
+
 <header>
 <h1>CultureHub 100</h1>
-<p>منصة الثقافات العربية والعالمية</p>
+<p>منصة الثقافة العربية والعالمية</p>
 </header>
+
 <div class="container">
 
 <div class="card">
-<h2>لوحة التحكم</h2>
-<div class="stat"><span>الحسابات</span><strong id="count">0 / 100</strong></div>
-<p class="small">إدارة حساباتك الثقافية من مكان واحد</p>
+<h2>مرحباً بك في CultureHub 100</h2>
+<p>منصة لإدارة المحتوى الثقافي ونشره بلغات مختلفة.</p>
 </div>
 
 <div class="card">
-<h2>إضافة حساب ثقافي</h2>
-<input id="account" placeholder="اسم الحساب">
-<select id="culture">
-<option>الثقافة السودانية</option>
-<option>الثقافة المصرية</option>
-<option>الثقافة السعودية</option>
-<option>الثقافة المغربية</option>
-<option>الثقافة الفلسطينية</option>
-<option>الثقافة العربية العامة</option>
-<option>ثقافات عالمية</option>
-</select>
+<h2>إدارة الحسابات</h2>
+<p>أضف حساباتك وتابع إدارتها.</p>
+<input id="account" placeholder="اكتب اسم الحساب">
+<button onclick="addAccount()">إضافة حساب</button>
+<ul id="accounts"></ul>
+</div>
+
+<div class="card">
+<h2>إنشاء محتوى ثقافي</h2>
+<input id="culture" placeholder="اسم الثقافة">
 <select id="language">
 <option>العربية</option>
 <option>English</option>
 <option>Français</option>
-<option>Español</option>
 </select>
-<button onclick="addAccount()">إضافة الحساب</button>
-</div>
-
-<div class="card">
-<h2>الحسابات المسجلة</h2>
-<div id="accounts" class="small">لا توجد حسابات بعد</div>
-</div>
-
-<div class="card">
-<h2>منشئ المنشورات الثقافية</h2>
-<input id="postTitle" placeholder="عنوان المنشور">
-<textarea id="postText" placeholder="اكتب المحتوى الثقافي هنا"></textarea>
-<button onclick="makePost()">حفظ المنشور</button>
-<div id="postResult"></div>
-</div>
-
-<div class="card">
-<h2>مركز النشر</h2>
-<p class="small">يمكنك مراجعة المنشورات ونسخها ثم نشرها يدوياً في حساباتك.</p>
-<button onclick="copyPost()">نسخ آخر منشور</button>
+<textarea id="content" placeholder="اكتب المحتوى هنا" style="width:100%;height:100px"></textarea>
+<button onclick="createPost()">إنشاء المنشور</button>
+<div id="posts"></div>
 </div>
 
 </div>
 
 <script>
-let list=JSON.parse(localStorage.getItem("cultureAccounts")||"[]");
-let lastPost=localStorage.getItem("culturePost")||"";
+function addAccount() {
+  let name = document.getElementById("account").value.trim();
+  if (!name) return;
+  let li = document.createElement("li");
+  li.textContent = name;
+  document.getElementById("accounts").appendChild(li);
+  document.getElementById("account").value = "";
+}
 
-function render(){
-document.getElementById("count").textContent=list.length+" / 100";
-document.getElementById("accounts").innerHTML=list.length?
-list.map((a,i)=>`<p>${i+1}. ${a.name} — ${a.culture} (${a.language})</p>`).join("")
-:"لا توجد حسابات بعد";
+function createPost() {
+  let culture = document.getElementById("culture").value;
+  let language = document.getElementById("language").value;
+  let content = document.getElementById("content").value;
+  if (!content.trim()) return;
+  let post = document.createElement("div");
+  post.className = "card";
+  post.textContent = culture + " | " + language + " | " + content;
+  document.getElementById("posts").appendChild(post);
 }
-function addAccount(){
-let name=document.getElementById("account").value.trim();
-if(!name)return alert("اكتب اسم الحساب");
-if(list.length>=100)return alert("وصلت إلى الحد الأقصى");
-list.push({name,culture:document.getElementById("culture").value,language:document.getElementById("language").value});
-localStorage.setItem("cultureAccounts",JSON.stringify(list));
-document.getElementById("account").value="";
-render();
-}
-function makePost(){
-let title=document.getElementById("postTitle").value;
-let body=document.getElementById("postText").value;
-if(!body.trim())return alert("اكتب محتوى المنشور");
-lastPost=title+"\n\n"+body;
-localStorage.setItem("culturePost",lastPost);
-document.getElementById("postResult").textContent="تم حفظ المنشور";
-}
-function copyPost(){
-if(!lastPost)return alert("لا يوجد منشور محفوظ");
-navigator.clipboard.writeText(lastPost).then(()=>alert("تم نسخ المنشور")).catch(()=>alert("تعذر النسخ"));
-}
-render();
 </script>
+
 </body>
 </html>
