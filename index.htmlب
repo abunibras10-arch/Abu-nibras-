@@ -1,285 +1,94 @@
- 
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CultureHub 100</title>
-
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#101827;
+color:white;
 }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #101827;
-  color: white;
+header{
+background:#172b46;
+padding:25px;
+text-align:center;
 }
-header {
-  background: #087b55;
-  padding: 25px 15px;
-  text-align: center;
+header h1{color:#35d6b0}
+main{padding:20px}
+.card{
+background:#1c2b40;
+padding:20px;
+border-radius:15px;
+margin-bottom:15px;
 }
-header h1 {
-  margin: 0;
-  font-size: 28px;
+button{
+background:#35d6b0;
+color:#101827;
+border:0;
+padding:13px;
+border-radius:9px;
+font-weight:bold;
+width:100%;
+margin-top:10px;
 }
-header p {
-  color: #d7f8e9;
-}
-.container {
-  padding: 18px;
-  max-width: 750px;
-  margin: auto;
-}
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 10px;
-}
-.stat {
-  background: #1d293b;
-  padding: 17px 5px;
-  border-radius: 12px;
-  text-align: center;
-}
-.stat strong {
-  display: block;
-  color: #20d99a;
-  font-size: 25px;
-}
-.panel {
-  background: #1d293b;
-  padding: 18px;
-  border-radius: 14px;
-  margin-top: 20px;
-}
-input, select, textarea {
-  width: 100%;
-  padding: 13px;
-  margin: 7px 0;
-  border: 1px solid #3d4b60;
-  border-radius: 8px;
-  background: #101827;
-  color: white;
-  font-size: 15px;
-}
-button {
-  border: none;
-  border-radius: 8px;
-  padding: 13px;
-  background: #08a66d;
-  color: white;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
-.add {
-  width: 100%;
-  margin-top: 8px;
-}
-.account {
-  background: #26364b;
-  padding: 14px;
-  border-radius: 10px;
-  margin-top: 12px;
-}
-.account h3 {
-  margin: 0 0 8px;
-}
-.account p {
-  color: #c4d2e2;
-  font-size: 14px;
-}
-.delete {
-  background: #c03939;
-  margin-top: 8px;
-}
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #9baabd;
+input,select{
+width:100%;
+padding:12px;
+margin-top:10px;
+border-radius:8px;
+border:0;
 }
 </style>
 </head>
-
 <body>
-
 <header>
-<h1>🌍 CultureHub 100</h1>
-<p>منصة عالمية لنشر الثقافات العربية</p>
+<h1>CultureHub 100</h1>
+<p>منصة لنشر الثقافة العربية والعالمية</p>
 </header>
-
-<div class="container">
-
-<div class="stats">
-<div class="stat">
-<strong id="total">100</strong>
-عدد الملفات
-</div>
-<div class="stat">
-<strong id="active">0</strong>
-النشطة
-</div>
-<div class="stat">
-<strong id="planned">100</strong>
-قيد الإعداد
-</div>
-</div>
-
-<div class="panel">
-<h2>➕ إضافة حساب أو ملف ثقافي</h2>
-
-<input id="name" placeholder="اسم الحساب">
-<input id="username" placeholder="اسم المستخدم في TikTok">
-
+<main>
+<div class="card">
+<h2>لوحة التحكم</h2>
+<p>مرحباً بك في مشروعك الثقافي.</p>
+<h3>إدارة الحسابات</h3>
+<p>عدد الحسابات المستهدف: 100</p>
+<input id="account" placeholder="اسم الحساب">
 <select id="culture">
-<option value="">اختر الثقافة</option>
 <option>الثقافة السودانية</option>
 <option>الثقافة المصرية</option>
 <option>الثقافة السعودية</option>
 <option>الثقافة المغربية</option>
-<option>الثقافة الجزائرية</option>
-<option>الثقافة التونسية</option>
-<option>الثقافة الفلسطينية</option>
-<option>الثقافة السورية</option>
-<option>الثقافة العراقية</option>
-<option>الثقافة اليمنية</option>
-<option>ثقافات عربية متنوعة</option>
+<option>الثقافة العربية العامة</option>
+<option>ثقافات عالمية</option>
 </select>
-
-<select id="language">
-<option>العربية</option>
-<option>الإنجليزية</option>
-<option>الفرنسية</option>
-<option>متعدد اللغات</option>
-</select>
-
-<select id="status">
-<option value="planned">قيد الإعداد</option>
-<option value="active">نشط</option>
-</select>
-
-<textarea id="notes" placeholder="وصف المحتوى الثقافي"></textarea>
-
-<button class="add" onclick="addAccount()">
-حفظ الملف الثقافي
-</button>
+<button onclick="addAccount()">إضافة حساب</button>
 </div>
-
-<div class="panel">
-<h2>📱 إدارة الملفات الثقافية</h2>
-<input id="search" placeholder="ابحث عن حساب أو ثقافة..." oninput="render()">
-<div id="accounts"></div>
+<div class="card">
+<h2>حساباتي</h2>
+<div id="accounts">لا توجد حسابات بعد.</div>
 </div>
-
+<div class="card">
+<h2>النشر والتفاعل</h2>
+<p>إدارة المحتوى يدوياً وربط الحسابات الرسمية لاحقاً.</p>
+<button onclick="alert('سيتم تطوير أدوات النشر لاحقاً')">أدوات النشر</button>
 </div>
-
-<footer>
-CultureHub 100 © 2026
-<br>
-معاً لنشر ثقافات العالم العربي 🌍
-</footer>
-
+</main>
 <script>
-let accounts = JSON.parse(
- localStorage.getItem("culturehub_accounts") || "null"
-);
-
-if (!accounts) {
- accounts = Array.from({length:100}, (_,i) => ({
-  id:i+1,
-  name:"ملف ثقافي "+(i+1),
-  username:"",
-  culture:"ثقافات عربية متنوعة",
-  language:"العربية",
-  status:"planned",
-  notes:""
- }));
- save();
+let accounts=[];
+function addAccount(){
+let name=document.getElementById('account').value.trim();
+let culture=document.getElementById('culture').value;
+if(!name){alert('اكتب اسم الحساب أولاً');return;}
+if(accounts.length>=100){alert('وصلت إلى 100 حساب');return;}
+accounts.push({name,culture});
+document.getElementById('accounts').innerHTML=
+accounts.map((a,i)=>'<p>'+(i+1)+'. '+a.name+' — '+a.culture+'</p>').join('');
+document.getElementById('account').value='';
 }
-
-function save() {
- localStorage.setItem(
-  "culturehub_accounts",
-  JSON.stringify(accounts)
- );
-}
-
-function addAccount() {
- let name = document.getElementById("name").value.trim();
- if (!name) {
-  alert("اكتب اسم الحساب أولاً");
-  return;
- }
-
- accounts.push({
-  id:Date.now(),
-  name:name,
-  username:document.getElementById("username").value,
-  culture:document.getElementById("culture").value,
-  language:document.getElementById("language").value,
-  status:document.getElementById("status").value,
-  notes:document.getElementById("notes").value
- });
-
- save();
- document.querySelectorAll(".panel input, .panel textarea")
- .forEach(x => x.value = "");
- render();
- alert("تم حفظ الملف بنجاح");
-}
-
-function removeAccount(id) {
- if(confirm("هل تريد حذف هذا الملف؟")) {
-  accounts = accounts.filter(a => a.id !== id);
-  save();
-  render();
- }
-}
-
-function render() {
- let query = document.getElementById("search").value.toLowerCase();
- let list = accounts.filter(a =>
-  (a.name+" "+a.username+" "+a.culture)
-  .toLowerCase().includes(query)
- );
-
- document.getElementById("total").textContent=accounts.length;
- document.getElementById("active").textContent=
-  accounts.filter(a=>a.status==="active").length;
- document.getElementById("planned").textContent=
-  accounts.filter(a=>a.status==="planned").length;
-
- document.getElementById("accounts").innerHTML =
- list.map(a=>`
- <div class="account">
- <h3>🌍 ${escapeHTML(a.name)}</h3>
- <p>المستخدم: ${escapeHTML(a.username || "غير محدد")}</p>
- <p>الثقافة: ${escapeHTML(a.culture)}</p>
- <p>اللغة: ${escapeHTML(a.language)}</p>
- <p>الحالة: ${a.status==="active"?"نشط":"قيد الإعداد"}</p>
- <p>${escapeHTML(a.notes)}</p>
- <button class="delete" onclick="removeAccount(${a.id})">
- حذف الملف
- </button>
- </div>
- `).join("") || "<p>لا توجد نتائج</p>";
-}
-
-function escapeHTML(value) {
- return String(value).replace(/[&<>"']/g, c => ({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
-}
-
-render();
 </script>
-
 </body>
 </html>
